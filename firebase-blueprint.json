@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "savingsGroup": {
+      "title": "Savings Group",
+      "description": "Production Savings Group entity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "province": { "type": "string" },
+        "district": { "type": "string" },
+        "subdistrict": { "type": "string" },
+        "moo": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["ดำเนินการปกติ", "ยกเลิกกลุ่ม", "กลุ่มจัดตั้งใหม่"] },
+        "yearEstablished": { "type": "integer" },
+        "potentialLevel": { "type": "string", "enum": ["ระดับ1", "ระดับ2", "ระดับ3"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["province", "district", "subdistrict", "moo", "name", "status", "yearEstablished", "potentialLevel"]
+    },
+    "notification": {
+      "title": "Notification",
+      "description": "System and status change notifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupId": { "type": "string" },
+        "groupName": { "type": "string" },
+        "oldStatus": { "type": "string" },
+        "newStatus": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" }
+      },
+      "required": ["groupName", "newStatus", "timestamp"]
+    },
+    "userProfile": {
+      "title": "User Profile",
+      "description": "User account role and profile settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["Viewer", "Editor", "Admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "displayMode": { "type": "string", "enum": ["table", "grid", "timeline"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "backup": {
+      "title": "Backup",
+      "description": "Backup logs and data points",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "recordCount": { "type": "integer" },
+        "type": { "type": "string", "enum": ["auto", "manual"] }
+      },
+      "required": ["createdAt", "recordCount", "type"]
+    }
+  },
+  "firestore": {
+    "savingsGroups/{groupId}": {
+      "schema": "savingsGroup",
+      "description": "Collection of savings groups"
+    },
+    "notifications/{notificationId}": {
+      "schema": "notification",
+      "description": "Collection of status change notifications"
+    },
+    "users/{userId}": {
+      "schema": "userProfile",
+      "description": "Collection of user profiles with roles"
+    },
+    "backups/{backupId}": {
+      "schema": "backup",
+      "description": "Collection of backup logs"
+    }
+  }
+}
